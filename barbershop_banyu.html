@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbershop Banyu — Takeran, Magetan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy:   #0B1F3A;
+      --blue:   #1565C0;
+      --sky:    #2196F3;
+      --light:  #E3F2FD;
+      --white:  #FFFFFF;
+      --gray:   #78909C;
+      --silver: #ECEFF1;
+      --dark:   #0D1B2A;
+      --accent: #42A5F5;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--dark);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 6%;
+      background: rgba(11, 31, 58, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(33, 150, 243, 0.2);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.8rem; letter-spacing: 3px;
+      color: var(--white);
+    }
+    .nav-logo span { color: var(--sky); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none; font-size: 0.85rem;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--sky); }
+    .nav-cta {
+      background: var(--sky); color: var(--white);
+      padding: 10px 24px; border-radius: 2px;
+      text-decoration: none; font-size: 0.8rem;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      font-weight: 500; transition: background 0.3s;
+    }
+    .nav-cta:hover { background: var(--blue); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      background: var(--navy);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 0 6%;
+      gap: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* decorative diagonal stripe */
+    #hero::before {
+      content: '';
+      position: absolute; top: 0; right: 0;
+      width: 45%; height: 100%;
+      background: linear-gradient(135deg, transparent 40%, rgba(21, 101, 192, 0.18) 100%);
+    }
+    /* subtle grid lines */
+    #hero::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(33,150,243,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(33,150,243,0.05) 1px, transparent 1px);
+      background-size: 60px 60px;
+      pointer-events: none;
+    }
+
+    .hero-text { position: relative; z-index: 2; animation: fadeUp 0.9s ease both; }
+    .hero-eyebrow {
+      font-size: 0.78rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--sky); font-weight: 500; margin-bottom: 20px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .hero-eyebrow::before {
+      content: ''; display: block;
+      width: 40px; height: 1px; background: var(--sky);
+    }
+    h1 {
+      font-family: 'Bebas Neue', cursive;
+      font-size: clamp(3.5rem, 7vw, 7rem);
+      line-height: 0.95;
+      color: var(--white);
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+    h1 .highlight { color: var(--sky); }
+    .hero-desc {
+      color: rgba(255,255,255,0.6);
+      font-size: 1rem; line-height: 1.8;
+      max-width: 440px; margin-bottom: 42px;
+      font-weight: 300;
+    }
+    .hero-actions { display: flex; gap: 16px; align-items: center; }
+    .btn-primary {
+      background: var(--sky);
+      color: var(--white);
+      padding: 14px 32px;
+      text-decoration: none; border-radius: 2px;
+      font-size: 0.85rem; letter-spacing: 1.5px;
+      text-transform: uppercase; font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: #1976D2; transform: translateY(-2px); }
+    .btn-ghost {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.85rem; letter-spacing: 1.5px;
+      text-transform: uppercase; font-weight: 500;
+      display: flex; align-items: center; gap: 8px;
+      transition: color 0.3s;
+    }
+    .btn-ghost:hover { color: var(--sky); }
+    .btn-ghost svg { transition: transform 0.3s; }
+    .btn-ghost:hover svg { transform: translateX(4px); }
+
+    /* hero visual */
+    .hero-visual {
+      position: relative; z-index: 2;
+      display: flex; justify-content: center;
+      animation: fadeRight 1s ease 0.2s both;
+    }
+    .hero-card {
+      background: rgba(21,101,192,0.12);
+      border: 1px solid rgba(33,150,243,0.25);
+      border-radius: 4px;
+      padding: 48px 40px;
+      width: 100%; max-width: 420px;
+      backdrop-filter: blur(8px);
+    }
+    .scissors-icon {
+      font-size: 4rem; margin-bottom: 24px; display: block;
+    }
+    .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 2.4rem; color: var(--sky);
+      letter-spacing: 2px; display: block;
+    }
+    .stat-label {
+      font-size: 0.72rem; color: rgba(255,255,255,0.5);
+      text-transform: uppercase; letter-spacing: 1.5px;
+    }
+    .stat-divider {
+      height: 1px; background: rgba(33,150,243,0.2);
+      margin: 24px 0;
+    }
+    .location-pill {
+      display: flex; align-items: center; gap: 8px;
+      background: rgba(33,150,243,0.15);
+      border-radius: 20px; padding: 8px 16px;
+      color: rgba(255,255,255,0.7); font-size: 0.8rem;
+      justify-content: center;
+    }
+
+    /* ── MARQUEE ── */
+    .marquee-bar {
+      background: var(--sky);
+      overflow: hidden; padding: 14px 0;
+    }
+    .marquee-track {
+      display: flex; gap: 60px;
+      animation: marquee 18s linear infinite;
+      width: max-content;
+    }
+    .marquee-item {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.1rem; letter-spacing: 3px;
+      color: var(--white); white-space: nowrap;
+    }
+    .marquee-dot { color: rgba(255,255,255,0.5); }
+
+    /* ── SERVICES ── */
+    #services {
+      padding: 100px 6%;
+      background: var(--silver);
+    }
+    .section-header { text-align: center; margin-bottom: 64px; }
+    .section-eyebrow {
+      font-size: 0.75rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--sky); font-weight: 500; margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: center; gap: 12px;
+    }
+    .section-eyebrow::before,
+    .section-eyebrow::after {
+      content: ''; display: block; width: 30px; height: 1px; background: var(--sky);
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      color: var(--navy); margin-bottom: 12px;
+    }
+    .section-sub {
+      color: var(--gray); font-size: 0.95rem; max-width: 480px; margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: 4px;
+      padding: 40px 32px;
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    .service-card:hover {
+      border-color: var(--sky);
+      transform: translateY(-6px);
+      box-shadow: 0 20px 50px rgba(33,150,243,0.12);
+    }
+    .service-icon {
+      width: 52px; height: 52px;
+      background: var(--light);
+      border-radius: 50%; display: flex;
+      align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 20px;
+    }
+    .service-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem; color: var(--navy); margin-bottom: 8px;
+    }
+    .service-desc {
+      color: var(--gray); font-size: 0.88rem; line-height: 1.7; margin-bottom: 20px;
+    }
+    .service-price {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 1.4rem; color: var(--sky); letter-spacing: 1px;
+    }
+
+    /* ── WHY US ── */
+    #why {
+      padding: 100px 6%;
+      background: var(--navy);
+      position: relative; overflow: hidden;
+    }
+    #why::after {
+      content: '';
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(33,150,243,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(33,150,243,0.04) 1px, transparent 1px);
+      background-size: 50px 50px;
+      pointer-events: none;
+    }
+    #why .section-eyebrow { color: var(--sky); }
+    #why h2 { color: var(--white); }
+    #why .section-sub { color: rgba(255,255,255,0.5); }
+
+    .why-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: center; position: relative; z-index: 2;
+    }
+    .why-list { display: flex; flex-direction: column; gap: 32px; }
+    .why-item { display: flex; gap: 20px; }
+    .why-num {
+      font-family: 'Bebas Neue', cursive;
+      font-size: 2.5rem; color: rgba(33,150,243,0.25);
+      line-height: 1; flex-shrink: 0; width: 48px;
+      transition: color 0.3s;
+    }
+    .why-item:hover .why-num { color: var(--sky); }
+    .why-item-content h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; color: var(--white); margin-bottom: 6px;
+    }
+    .why-item-content p { color: rgba(255,255,255,0.5); font-size: 0.88rem; line-height: 1.7; }
+
+    .why-visual {
+      background: rgba(21,101,192,0.1);
+      border: 1px solid rgba(33,150,243,0.2);
+      border-radius: 4px;
+      padding: 48px 40px;
+    }
+    .trend-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(33,150,243,0.15);
+      border: 1px solid rgba(33,150,243,0.3);
+      border-radius: 20px; padding: 8px 16px;
+      color: var(--sky); font-size: 0.8rem;
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 8px; margin-right: 8px;
+    }
+    .badge-grid { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 20px; }
+    .visual-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; color: var(--white); margin-bottom: 12px;
+    }
+    .visual-desc { color: rgba(255,255,255,0.5); font-size: 0.88rem; line-height: 1.7; }
+
+    /* ── BOOKING ── */
+    #booking {
+      padding: 100px 6%;
+      background: var(--white);
+    }
+    .booking-inner {
+      max-width: 720px; margin: 0 auto; text-align: center;
+    }
+    .booking-inner h2 { color: var(--navy); }
+    .booking-inner .section-sub { color: var(--gray); margin-bottom: 48px; }
+    .booking-form {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+      text-align: left;
+    }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group.full { grid-column: 1 / -1; }
+    .form-group label {
+      font-size: 0.75rem; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--gray); font-weight: 500;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      border: 1px solid #CFD8DC;
+      border-radius: 2px;
+      padding: 12px 16px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      color: var(--dark);
+      background: var(--white);
+      transition: border-color 0.3s;
+      outline: none;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus { border-color: var(--sky); }
+    .form-group textarea { resize: vertical; min-height: 100px; }
+    .btn-submit {
+      grid-column: 1 / -1;
+      background: var(--navy);
+      color: var(--white);
+      border: none; cursor: pointer;
+      padding: 16px; border-radius: 2px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.85rem; letter-spacing: 2px;
+      text-transform: uppercase; font-weight: 500;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .btn-submit:hover { background: var(--blue); transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      padding: 60px 6% 30px;
+      border-top: 1px solid rgba(33,150,243,0.15);
+    }
+    .footer-top {
+      display: grid; grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px; margin-bottom: 48px;
+    }
+    .footer-brand .nav-logo { display: block; margin-bottom: 16px; }
+    .footer-desc { color: rgba(255,255,255,0.4); font-size: 0.88rem; line-height: 1.7; max-width: 300px; }
+    .footer-col h4 {
+      font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--sky); margin-bottom: 20px; font-weight: 500;
+    }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a {
+      color: rgba(255,255,255,0.4); text-decoration: none; font-size: 0.88rem;
+      transition: color 0.3s;
+    }
+    .footer-col a:hover { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 24px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-bottom p { color: rgba(255,255,255,0.25); font-size: 0.8rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      #hero { grid-template-columns: 1fr; text-align: center; padding-top: 120px; padding-bottom: 60px; }
+      .hero-eyebrow { justify-content: center; }
+      .hero-desc { margin: 0 auto 40px; }
+      .hero-actions { justify-content: center; }
+      .services-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; }
+      .booking-form { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">BANYU<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Layanan</a></li>
+    <li><a href="#why">Keunggulan</a></li>
+    <li><a href="#booking">Booking</a></li>
+  </ul>
+  <a href="#booking" class="nav-cta">Booking Sekarang</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-text">
+    <div class="hero-eyebrow">Takeran · Magetan · Est. 2024</div>
+    <h1>
+      BARBER<br>
+      SHOP<br>
+      <span class="highlight">BANYU</span>
+    </h1>
+    <p class="hero-desc">
+      Lebih dari sekadar tempat potong rambut — kami menghadirkan pengalaman grooming modern dengan teknik K-Wave terkini, reservasi digital, dan layanan holistik untuk pria Magetan yang melek gaya.
+    </p>
+    <div class="hero-actions">
+      <a href="#booking" class="btn-primary">Buat Janji Sekarang</a>
+      <a href="#services" class="btn-ghost">
+        Lihat Layanan
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card">
+      <span class="scissors-icon">✂️</span>
+      <div class="stat-grid">
+        <div class="stat-item">
+          <span class="stat-num">700+</span>
+          <span class="stat-label">Pelanggan / Bulan</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">100%</span>
+          <span class="stat-label">Booking Digital</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">K-Wave</span>
+          <span class="stat-label">Gaya Terkini</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">5★</span>
+          <span class="stat-label">Rating Google</span>
+        </div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="location-pill">
+        📍 Jl. Raya Takeran, Magetan, Jawa Timur
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-bar">
+  <div class="marquee-track">
+    <span class="marquee-item">PANGKAS RAMBUT</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">CUKUR KUMIS & JANGGUT</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">COMMA HAIR</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">CURTAIN HAIR</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">FADE & UNDERCUT</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">HAIR TREATMENT</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">FACE CARE</span><span class="marquee-dot">✦</span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">PANGKAS RAMBUT</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">CUKUR KUMIS & JANGGUT</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">COMMA HAIR</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">CURTAIN HAIR</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">FADE & UNDERCUT</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">HAIR TREATMENT</span><span class="marquee-dot">✦</span>
+    <span class="marquee-item">FACE CARE</span><span class="marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-header">
+    <div class="section-eyebrow">Menu Layanan</div>
+    <h2>Apa yang Kami Tawarkan</h2>
+    <p class="section-sub">Setiap layanan dirancang untuk memenuhi kebutuhan pria modern Magetan — dari gaya tren hingga perawatan menyeluruh.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <div class="service-card">
+      <div class="service-icon">✂️</div>
+      <div class="service-name">Pangkas Rambut</div>
+      <p class="service-desc">Potongan presisi oleh kapster terlatih. Tersedia gaya klasik, modern, K-Wave (comma hair, curtain, middle part), undercut, hingga textured crop sesuai bentuk wajah Anda.</p>
+      <div class="service-price">Mulai Rp 20.000</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🪒</div>
+      <div class="service-name">Cukur & Grooming</div>
+      <p class="service-desc">Cukur kumis dan janggut dengan teknik hot towel untuk hasil yang rapi dan nyaman. Tersedia shaping jenggot, clean shave, dan desain garis facial sesuai selera.</p>
+      <div class="service-price">Mulai Rp 15.000</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">💆</div>
+      <div class="service-name">Executive Refresh</div>
+      <p class="service-desc">Paket unggulan: potong rambut + pijat kepala relaksasi + pembersihan wajah dasar. Cocok untuk profesional yang ingin tampil segar dan maksimal dalam satu kunjungan.</p>
+      <div class="service-price">Mulai Rp 60.000</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🧴</div>
+      <div class="service-name">Perawatan Kulit Kepala</div>
+      <p class="service-desc">Masalah kerontokan, ketombe, atau rambut tipis? Kami menyediakan treatment scalp dengan serum dan hair tonic premium yang dipadukan dengan konsultasi gaya visual.</p>
+      <div class="service-price">Mulai Rp 35.000</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">👦</div>
+      <div class="service-name">Cukur Anak</div>
+      <p class="service-desc">Layanan ramah anak dengan kapster yang sabar dan pendekatan menyenangkan. Kursi khusus anak dan suasana yang nyaman agar si kecil betah dan tidak takut.</p>
+      <div class="service-price">Mulai Rp 18.000</div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon">🛍️</div>
+      <div class="service-name">Produk Grooming</div>
+      <p class="service-desc">Dapatkan pomade, vitamin rambut, serum kulit kepala, dan face wash pria berkualitas langsung di kasir kami. Kapster siap memberikan rekomendasi produk yang tepat.</p>
+      <div class="service-price">Lihat di Toko</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section-header" style="position:relative;z-index:2;">
+    <div class="section-eyebrow">Keunggulan Kami</div>
+    <h2>Kenapa Pilih Banyu?</h2>
+    <p class="section-sub" style="color:rgba(255,255,255,0.5);">Kami hadir untuk mengatasi masalah yang selama ini dikeluhkan pelanggan barbershop di Takeran.</p>
+  </div>
+
+  <div class="why-grid">
+    <div class="why-list">
+
+      <div class="why-item">
+        <div class="why-num">01</div>
+        <div class="why-item-content">
+          <h3>Booking Digital — Tanpa Antre Lama</h3>
+          <p>Reservasi via WhatsApp Business dengan estimasi waktu yang akurat. Tidak perlu duduk menunggu lama — datang sesuai jadwal Anda.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-num">02</div>
+        <div class="why-item-content">
+          <h3>Kapster Terlatih & Tren Terkini</h3>
+          <p>Setiap kapster kami terlatih dalam teknik K-Wave, fade presisi, dan konsultasi bentuk wajah — hasil potongan yang layak di-posting.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-num">03</div>
+        <div class="why-item-content">
+          <h3>Ruangan Bersih, Nyaman & Ber-AC</h3>
+          <p>Standar higienitas ketat: alat steril setiap penggunaan, handuk bersih, dan ruang tunggu yang nyaman dengan suasana modern.</p>
+        </div>
+      </div>
+
+      <div class="why-item">
+        <div class="why-num">04</div>
+        <div class="why-item-content">
+          <h3>Konsultasi Gaya Personal</h3>
+          <p>Kami tidak hanya memotong — kami memberikan edukasi cara menata rambut di rumah dan merekomendasikan gaya yang cocok untuk wajah Anda.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="why-visual">
+      <div class="visual-title">Tren yang Kami Kuasai</div>
+      <p class="visual-desc">Mengikuti tren global yang digemari Gen-Z dan milenial Magetan:</p>
+      <div class="badge-grid">
+        <span class="trend-badge">✦ Comma Hair</span>
+        <span class="trend-badge">✦ Curtain Hair</span>
+        <span class="trend-badge">✦ Middle Part</span>
+        <span class="trend-badge">✦ French Crop</span>
+        <span class="trend-badge">✦ Undercut</span>
+        <span class="trend-badge">✦ Textured Fade</span>
+        <span class="trend-badge">✦ Long Trim</span>
+        <span class="trend-badge">✦ Buzz Cut</span>
+        <span class="trend-badge">✦ Skin Fade</span>
+        <span class="trend-badge">✦ Edgar Cut</span>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat-grid" style="margin-top:0;">
+        <div class="stat-item">
+          <span class="stat-num" style="font-size:2rem;">17 km</span>
+          <span class="stat-label" style="color:rgba(255,255,255,0.4);">dari Kota Magetan</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" style="font-size:2rem;">Terbaik</span>
+          <span class="stat-label" style="color:rgba(255,255,255,0.4);">di Takeran</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="booking-inner">
+    <div class="section-eyebrow" style="justify-content:center;">Reservasi Online</div>
+    <h2>Buat Janji Temu</h2>
+    <p class="section-sub">Pilih waktu yang nyaman untuk Anda. Konfirmasi akan dikirim melalui WhatsApp dalam 5 menit.</p>
+
+    <form class="booking-form" onsubmit="handleBooking(event)">
+      <div class="form-group">
+        <label>Nama Lengkap</label>
+        <input type="text" placeholder="Contoh: Budi Santoso" required />
+      </div>
+      <div class="form-group">
+        <label>Nomor WhatsApp</label>
+        <input type="tel" placeholder="08xxxxxxxxxx" required />
+      </div>
+      <div class="form-group">
+        <label>Pilih Layanan</label>
+        <select required>
+          <option value="" disabled selected>-- Pilih Layanan --</option>
+          <option>Pangkas Rambut</option>
+          <option>Cukur & Grooming</option>
+          <option>Executive Refresh</option>
+          <option>Perawatan Kulit Kepala</option>
+          <option>Cukur Anak</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Tanggal Kunjungan</label>
+        <input type="date" required />
+      </div>
+      <div class="form-group">
+        <label>Jam Kunjungan</label>
+        <select required>
+          <option value="" disabled selected>-- Pilih Jam --</option>
+          <option>08:00 - 09:00</option>
+          <option>09:00 - 10:00</option>
+          <option>10:00 - 11:00</option>
+          <option>11:00 - 12:00</option>
+          <option>13:00 - 14:00</option>
+          <option>14:00 - 15:00</option>
+          <option>15:00 - 16:00</option>
+          <option>16:00 - 17:00</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Kapster Pilihan (Opsional)</label>
+        <select>
+          <option value="">Siapa saja (random)</option>
+          <option>Kapster A</option>
+          <option>Kapster B</option>
+          <option>Kapster C</option>
+        </select>
+      </div>
+      <div class="form-group full">
+        <label>Catatan Tambahan</label>
+        <textarea placeholder="Contoh: ingin gaya comma hair, rambut saya ikal..."></textarea>
+      </div>
+      <button type="submit" class="btn-submit">Kirim Booking via WhatsApp →</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo">BANYU<span style="color:var(--sky)">.</span></div>
+      <p class="footer-desc">Barbershop modern pertama di Takeran yang menghadirkan gaya K-Wave, booking digital, dan layanan grooming holistik untuk pria Magetan.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Layanan</h4>
+      <ul>
+        <li><a href="#">Pangkas Rambut</a></li>
+        <li><a href="#">Cukur & Grooming</a></li>
+        <li><a href="#">Executive Refresh</a></li>
+        <li><a href="#">Perawatan Kulit Kepala</a></li>
+        <li><a href="#">Cukur Anak</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Informasi</h4>
+      <ul>
+        <li><a href="#">Jam Buka: 08.00 – 17.00</a></li>
+        <li><a href="#">Senin – Sabtu</a></li>
+        <li><a href="#">Jl. Raya Takeran, Magetan</a></li>
+        <li><a href="#">WhatsApp: 08xxxxxxxxxx</a></li>
+        <li><a href="#">Instagram: @banyubarbershop</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 Barbershop Banyu · Takeran, Magetan · Jawa Timur</p>
+    <p>Dibuat dengan ❤️ untuk pria Magetan</p>
+  </div>
+</footer>
+
+<script>
+  function handleBooking(e) {
+    e.preventDefault();
+    const form = e.target;
+    const nama = form.querySelector('input[type=text]').value;
+    const wa   = form.querySelector('input[type=tel]').value;
+    const layanan = form.querySelectorAll('select')[0].value;
+    const tanggal = form.querySelector('input[type=date]').value;
+    const jam    = form.querySelectorAll('select')[1].value;
+    const catatan = form.querySelector('textarea').value;
+
+    const pesan = encodeURIComponent(
+      `Halo Barbershop Banyu! Saya ingin booking:\n\n` +
+      `👤 Nama: ${nama}\n` +
+      `💈 Layanan: ${layanan}\n` +
+      `📅 Tanggal: ${tanggal}\n` +
+      `⏰ Jam: ${jam}\n` +
+      `📝 Catatan: ${catatan || '-'}`
+    );
+
+    window.open(`https://wa.me/6208xxxxxxxxxx?text=${pesan}`, '_blank');
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .why-item, .why-visual').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
